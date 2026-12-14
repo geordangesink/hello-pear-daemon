@@ -22,6 +22,7 @@ This repository provides P2P OTA updates to short-lived CLI programs. It uses a 
   - [Start](#start)
 - [Architecture](#architecture)
   - [Updates](#updates)
+- [CI builds](#ci-builds)
 - [Peer-to-Peer Deployments](#peer-to-peer-deployments)
 - [Installing Distributables](#installing-distributables)
 - [Scripts](#scripts)
@@ -101,13 +102,19 @@ Per-run disable updates:
 npm start -- --no-updates
 ```
 
+## CI builds
+
+Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-build`](https://github.com/geordangesink/hello-pear-ci-build) builds the selected commit. Download the artifacts from the same run.
+
+Set `upgrade-key` to the public link from [`pear touch`](#create-an-upgrade-link). If left blank, the builder uses this repository’s `PEAR_DAEMON_UPGRADE_KEY` Actions variable, then the upgrade link in `package.json`.
+
+The run uploads unsigned x64 and arm64 binaries for Linux, macOS and Windows. Download `daemon-by-arch` and extract `by-arch.tar.gz` for the deployment directory.
+
 ## Peer-to-Peer Deployments
 
 Use the [`pear`][pear-docs] CLI to deploy applications.
 
-Set the `upgrade` field in `package.json` to your distribution drive link, then follow the default flow from section 4 onward:
-
-[hello-pear-electron: 4. Build Deployment Directory and onward](https://github.com/holepunchto/hello-pear-electron#4-build-deployment-directory-)
+With the deployment directory from [CI builds](#ci-builds), continue at the staging step in [Deploy your application](https://docs.pears.com/how-to/operate-an-app/manual-deployment/deployment/).
 
 ## Installing Distributables
 
